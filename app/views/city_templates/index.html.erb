@@ -1,0 +1,49 @@
+<h1>
+  List of all cities
+</h1>
+
+<hr>
+
+<article>
+  <ul>
+    <% @list_of_cities.each do |a_city| %>
+      <li>
+        <a href="/cities/<%= a_city.id %>">
+          <%= a_city.name %>
+        </a>(<%=a_city.activities.count%>) events
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new city
+    </h2>
+  </header>
+
+  <form action="/insert_city" method="post">
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name">
+    </div>
+
+    <div>
+      <label for="country_box">
+        Country
+      </label>
+
+      <input type="text" id="country_box" name="query_country">
+    </div>
+
+    <button type="submit">
+      Create city
+    </button>
+  </form>
+</article>

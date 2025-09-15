@@ -1,0 +1,57 @@
+<h1>
+  <%= @the_city.name %> Events
+</h1>
+
+<article>
+  <div>
+    <a href="/cities">
+      Go back
+    </a>
+  </div>
+</article>
+
+<hr>
+
+
+
+
+
+<article>
+  <header>
+    <h2>
+      Edit city
+    </h2>
+  </header>
+
+  <form action="/modify_city/<%= @the_city.id %>"  method="post" >
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name" value="<%= @the_city.name %>">
+    </div>
+
+    <div>
+      <label for="country_box">
+        Country
+      </label>
+
+      <input type="text" id="country_box" name="query_country" value="<%= @the_city.country %>">
+    </div>
+
+    <div>
+      <label for="activities_count_box">
+        Activities count
+      </label>
+
+      <input type="text" id="activities_count_box" name="query_activities_count" value="<%= @the_city.activities_count %>">
+    </div>
+
+    <button type="submit">
+      Update city
+    </button>
+  </form>
+</article>
+
+<hr>

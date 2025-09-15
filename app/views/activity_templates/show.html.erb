@@ -1,0 +1,185 @@
+<h1>
+  Activity #<%= @the_activity.id %> details
+</h1>
+
+<article>
+  <div>
+    <a href="/activities">
+      Go back
+    </a>
+  </div>
+
+  <dl>
+    <dt>
+      City
+    </dt>
+    <dd>
+      <%= @the_activity.city_id %>
+    </dd>
+
+    <dt>
+      Name
+    </dt>
+    <dd>
+      <%= @the_activity.name %>
+    </dd>
+
+    <dt>
+      Description
+    </dt>
+    <dd>
+      <%= @the_activity.description %>
+    </dd>
+
+    <dt>
+      Category
+    </dt>
+    <dd>
+      <%= @the_activity.name %>
+    </dd>
+
+    <dt>
+      Address
+    </dt>
+    <dd>
+      <%= @the_activity.address %>
+    </dd>
+
+    <dt>
+      Datetime
+    </dt>
+    <dd>
+      <%= @the_activity.datetime %>
+    </dd>
+
+
+    <dt>
+      Link
+    </dt>
+    <dd>
+      <%= @the_activity.link %>
+    </dd>
+
+    <dt>
+      Creator
+    </dt>
+    <dd>
+      <%= @the_activity.creator_id %>
+    </dd>
+
+    <dt>
+      Cost
+    </dt>
+    <dd>
+      <%= @the_activity.cost %>
+    </dd>
+
+    <dt>
+      Created at
+    </dt>
+    <dd>
+      <%= time_ago_in_words(@the_activity.created_at) %> ago
+    </dd>
+
+  </dl>
+</article>
+
+<hr>
+
+
+<article>
+  <header>
+    <h2>
+      Edit activity
+    </h2>
+  </header>
+
+  <form action="/modify_activity/<%= @the_activity.id %>"  method="post" >
+    <div>
+      <label for="city_id_box">
+        City
+      </label>
+
+      <input type="text" id="city_id_box" name="query_city_id" value="<%= @the_activity.city_id %>">
+    </div>
+
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name" value="<%= @the_activity.name %>">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description" value="<%= @the_activity.description %>">
+    </div>
+
+    <div>
+      <label for="category_id_box">
+        Category
+      </label>
+
+      <input type="text" id="category_id_box" name="query_category_id" value="<%= @the_activity.category_id %>">
+    </div>
+
+    <div>
+      <label for="address_box">
+        Address
+      </label>
+
+      <input type="text" id="address_box" name="query_address" value="<%= @the_activity.address %>">
+    </div>
+
+    <div>
+      <label for="datetime_box">
+        Datetime
+      </label>
+
+      <input type="datetime-local" id="datetime_box" name="query_datetime"
+         value="<%= @the_activity.datetime %>">
+    </div>
+
+    <div>
+      <label for="image_box">
+        Image
+      </label>
+
+      <input type="text" id="image_box" name="query_image" value="<%= @the_activity.image %>">
+    </div>
+
+    <div>
+      <label for="link_box">
+        Link
+      </label>
+
+      <input type="text" id="link_box" name="query_link" value="<%= @the_activity.link %>">
+    </div>
+
+    <div>
+      <label for="creator_id_box">
+        Creator
+      </label>
+
+      <input type="text" id="creator_id_box" name="query_creator_id" value="<%= @the_activity.creator_id %>">
+    </div>
+
+    <div>
+      <label for="cost_box">
+        Cost
+      </label>
+
+      <input type="text" id="cost_box" name="query_cost" value="<%= @the_activity.cost %>">
+    </div>
+
+    <button type="submit">
+      Update activity
+    </button>
+  </form>
+</article>
+
+<hr>

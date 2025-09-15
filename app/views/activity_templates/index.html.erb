@@ -1,0 +1,118 @@
+<h1>
+  Events
+</h1>
+
+<hr>
+
+
+<article>
+  <ul>
+    <% @list_of_activities.each do |an_activity| %>
+      <li>
+        <img class="activity-image" src="<%= an_activity.image%>">
+        <a href="/activities/<%= an_activity.id %>">
+          <%= an_activity.name %>
+          (<%= an_activity.city.name %>)
+        </a>
+      </li>
+    <% end %>
+  </ul>
+</article>
+
+<hr>
+
+<article>
+  <header>
+    <h2>
+      Add a new event
+    </h2>
+  </header>
+
+  <form action="/insert_activity" method="post">
+    <div>
+      <label for="city_id_box">
+        City
+      </label>
+
+      <input type="text" id="city_id_box" name="query_city_id">
+    </div>
+
+    <div>
+      <label for="name_box">
+        Name
+      </label>
+
+      <input type="text" id="name_box" name="query_name">
+    </div>
+
+    <div>
+      <label for="description_box">
+        Description
+      </label>
+
+      <input type="text" id="description_box" name="query_description">
+    </div>
+
+    <div>
+      <label for="category_id_box">
+        Category
+      </label>
+
+      <input type="text" id="category_id_box" name="query_category_id">
+    </div>
+
+    <div>
+      <label for="address_box">
+        Address
+      </label>
+
+      <input type="text" id="address_box" name="query_address">
+    </div>
+
+    <div>
+      <label for="datetime_box">
+        Datetime
+      </label>
+
+      <input type="datetime-local" id="datetime_box" name="query_datetime">
+    </div>
+
+    <div>
+      <label for="image_box">
+        Image
+      </label>
+
+      <input type="text" id="image_box" name="query_image">
+    </div>
+
+    <div>
+      <label for="link_box">
+        Link
+      </label>
+
+      <input type="text" id="link_box" name="query_link">
+    </div>
+
+    <div>
+      <label for="creator_id_box">
+        Creator
+      </label>
+
+      <input type="text" id="creator_id_box" name="query_creator_id">
+    </div>
+
+    <div>
+      <label for="cost_box">
+        Cost
+      </label>
+
+      <input type="text" id="cost_box" name="query_cost">
+    </div>
+
+    <button type="submit">
+      Create activity
+    </button>
+  </form>
+</article>
+
+<hr>
