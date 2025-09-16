@@ -14,6 +14,8 @@ class CitiesController < ApplicationController
 
     @the_city = matching_cities.at(0)
 
+    @activities = @the_city.activities
+
     render({ :template => "city_templates/show" })
   end
 
@@ -21,7 +23,6 @@ class CitiesController < ApplicationController
     the_city = City.new
     the_city.name = params.fetch("query_name")
     the_city.country = params.fetch("query_country")
-    the_city.activities_count = params.fetch("query_activities_count")
 
     if the_city.valid?
       the_city.save

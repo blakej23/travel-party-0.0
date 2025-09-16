@@ -7,7 +7,7 @@
 
 <article>
   <ul>
-    <% @list_of_activities.each do |an_activity| %>
+    <% @list_of_activities.each do |an_activity| %> 
       <li>
         <img class="activity-image" src="<%= an_activity.image%>">
         <a href="/activities/<%= an_activity.id %>">
@@ -29,13 +29,17 @@
   </header>
 
   <form action="/insert_activity" method="post">
-    <div>
-      <label for="city_id_box">
+      <label for="city">
         City
       </label>
-
-      <input type="text" id="city_id_box" name="query_city_id">
-    </div>
+      <select id="city" name="city_id">
+        <option value="">Select a city...</option>
+        <% City.all.order({ :name => :asc }).each do |a_city| %>
+          <option value="<%= a_city.id %>">
+            <%= a_city.name %>
+          </option>
+        <% end %>
+      </select>
 
     <div>
       <label for="name_box">
@@ -53,13 +57,17 @@
       <input type="text" id="description_box" name="query_description">
     </div>
 
-    <div>
-      <label for="category_id_box">
+      <label for="category">
         Category
       </label>
-
-      <input type="text" id="category_id_box" name="query_category_id">
-    </div>
+      <select id="category" name="category_id">
+        <option value="">Select a category...</option>
+        <% Category.all.order({ :name => :asc }).each do |a_category| %>
+          <option value="<%= a_category.id %>">
+            <%= a_category.name %>
+          </option>
+        <% end %>
+      </select>
 
     <div>
       <label for="address_box">

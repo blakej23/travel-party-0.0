@@ -1,6 +1,19 @@
 <h1>
-  Category #<%= @the_category.id %> details
+  <%= @the_category.name.pluralize %>
 </h1>
+
+<article>
+
+<% @activities.each do |an_activity| %>
+  <div> 
+        <img class="activity-image" src="<%= an_activity.image%>">
+        <a href="/activities/<%= an_activity.id %>">
+          <%= an_activity.name %>
+        </a>
+  </div>
+<% end %>
+
+</article>
 
 <article>
   <div>
@@ -62,14 +75,6 @@
       </label>
 
       <input type="text" id="name_box" name="query_name" value="<%= @the_category.name %>">
-    </div>
-
-    <div>
-      <label for="activities_count_box">
-        Activities count
-      </label>
-
-      <input type="text" id="activities_count_box" name="query_activities_count" value="<%= @the_category.activities_count %>">
     </div>
 
     <button type="submit">

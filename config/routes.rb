@@ -45,6 +45,8 @@ Rails.application.routes.draw do
 
   # READ
   get("/cities", { :controller => "cities", :action => "index" })
+  get("/", { :controller => "cities", :action => "index" })
+
 
   get("/cities/:path_id", { :controller => "cities", :action => "show" })
 

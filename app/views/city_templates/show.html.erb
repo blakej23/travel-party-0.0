@@ -12,9 +12,18 @@
 
 <hr>
 
+<% @activities %>
 
+<% @activities.each do |an_activity| %>
+  <div> 
+        <img class="activity-image" src="<%= an_activity.image%>">
+        <a href="/activities/<%= an_activity.id %>">
+          <%= an_activity.name %>
+        </a>
+  </div>
+<% end %>
 
-
+<hr>
 
 <article>
   <header>

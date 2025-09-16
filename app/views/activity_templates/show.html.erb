@@ -1,5 +1,5 @@
 <h1>
-  Activity #<%= @the_activity.id %> details
+  <%= @the_activity.name %> details
 </h1>
 
 <article>
@@ -14,7 +14,7 @@
       City
     </dt>
     <dd>
-      <%= @the_activity.city_id %>
+      <%= @the_activity.city.name %>
     </dd>
 
     <dt>
@@ -35,7 +35,7 @@
       Category
     </dt>
     <dd>
-      <%= @the_activity.name %>
+      <%= @the_activity.category.name %>
     </dd>
 
     <dt>
@@ -93,6 +93,15 @@
       Edit activity
     </h2>
   </header>
+
+  <select id="city" name="city_id">
+        <option value="">Select a city...</option>
+        <% City.all.order({ :name => :asc }).each do |a_city| %>
+          <option value="<%= a_city.id %>">
+            <%= a_city.name %>
+          </option>
+        <% end %>
+      </select>
 
   <form action="/modify_activity/<%= @the_activity.id %>"  method="post" >
     <div>

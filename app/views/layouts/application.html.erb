@@ -29,13 +29,19 @@
       .activity-image {
         width: 128px;
         height: 128px;
+        object-fit: cover;
       }
     </style>  
   </head>
 
   <body class="pico">
+  <header>
+  </header>
     <div class="container-two-thirds">
       <%= yield %>
     </div>
+
+  <footer>
+  </footer>
   </body>
 </html>

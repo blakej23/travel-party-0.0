@@ -2,7 +2,7 @@ class CategoriesController < ApplicationController
   def index
     matching_categories = Category.all
 
-    @list_of_categories = matching_categories.order({ :created_at => :desc })
+    @list_of_categories = matching_categories.order({ :name => :asc })
 
     render({ :template => "category_templates/index" }) 
   end
@@ -13,6 +13,9 @@ class CategoriesController < ApplicationController
     matching_categories = Category.where({ :id => the_id })
 
     @the_category = matching_categories.at(0)
+
+    @activities = @the_category.activities
+
 
     render({ :template => "category_templates/show" })
   end
