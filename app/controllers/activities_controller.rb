@@ -19,10 +19,10 @@ class ActivitiesController < ApplicationController
 
   def create
     the_activity = Activity.new
-    the_activity.city_id = params.fetch("query_city_id")
+    the_activity.city_id = params.fetch("city_id")
     the_activity.name = params.fetch("query_name")
     the_activity.description = params.fetch("query_description")
-    the_activity.category_id = params.fetch("query_category_id")
+    the_activity.category_id = params.fetch("category_id")
     the_activity.address = params.fetch("query_address")
     the_activity.datetime = params.fetch("query_datetime")
     the_activity.image = params.fetch("query_image")

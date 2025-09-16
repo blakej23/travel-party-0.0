@@ -12,8 +12,8 @@
         <img class="activity-image" src="<%= an_activity.image%>">
         <a href="/activities/<%= an_activity.id %>">
           <%= an_activity.name %>
-          (<%= an_activity.city.name %>)
-        </a>
+          (<%= an_activity.city.name%>) 
+        </a> - <%= an_activity.datetime %>
       </li>
     <% end %>
   </ul>
@@ -21,7 +21,7 @@
 
 <hr>
 
-<article>
+<article> 
   <header>
     <h2>
       Add a new event
